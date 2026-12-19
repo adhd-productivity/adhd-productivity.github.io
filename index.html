@@ -96,6 +96,7 @@ h1 {
 .proposal-link { gap: 8px; padding-inline: 16px; border-radius: 7px; background: #235b4d; color: #fff; text-decoration: none; }
 .proposal-link svg { width: 16px; height: 16px; flex: none; }
 .cover-actions .jump { color: var(--link); font-size: 13px; font-weight: 550; }
+.cover-actions .mobile-download { display: none; }
 .proposal-link:hover { background: #184638; }
 @media (min-width: 681px) {
   .cover-inner { --art-column: clamp(155px, 23vw, 310px); --cover-gap: clamp(16px, 2vw, 26px); }
@@ -107,6 +108,9 @@ h1 {
   .cover-actions .jump { min-height: 32px; }
 }
 @media (min-width: 960px) { .event-cover { min-height: 430px; } }
+@media (min-width: 681px) and (max-width: 820px) {
+  .cover-actions .proposal-link { padding-inline: 9px; gap: 6px; font-size: 13px; }
+}
 @media screen and (prefers-reduced-motion: no-preference) {
   .proposal-link { transition: background-color 150ms ease-out; }
   nav a { transition: color 150ms ease; }
@@ -114,8 +118,8 @@ h1 {
   @media (hover: hover) and (pointer: fine) {
     .cover-art { transition: transform 220ms ease-out; }
     .cover-art:hover { transform: translateY(-2px) rotate(1.5deg); }
-    .person { transition: transform 160ms ease-out, box-shadow 160ms ease-out, border-color 160ms ease-out; }
-    .person:hover { transform: translateY(-2px); }
+    .portrait-frame { transition: box-shadow 150ms ease; }
+    .person-head a, .paper-title { transition: text-decoration-color 150ms ease, color 150ms ease; }
   }
   .open-pages .edge-leaf { animation: open-leaf 300ms cubic-bezier(.2,.7,.35,1) 1; }
   .leaf-back { --start-angle: 3deg; }
@@ -149,23 +153,31 @@ h2 { font-size: clamp(25px, 2.15vw, 32px); font-weight: 640; line-height: 1.2; l
 .agenda li + li { border-top: 1px solid #e4ebe6; }
 .agenda li:last-child { padding-bottom: 0; }
 .agenda h3 { font-size: 16px; font-weight: 720; letter-spacing: -.015em; line-height: 1.5; }
-.agenda p { color: var(--muted); font-size: 15px; margin-top: 2px; }
+.agenda p { color: var(--muted); font-size: 15px; margin-top: 2px; text-wrap: pretty; }
 .agenda li > :last-child { max-width: 80ch; }
-.duration { justify-self: start; padding: 3px 9px; border-radius: 100px; background: #eaf3ec; font-size: 13px; font-weight: 630; font-variant-numeric: tabular-nums; color: var(--link); white-space: nowrap; }
+.duration { justify-self: stretch; text-align: center; padding: 3px 5px; border-radius: 100px; background: #eaf3ec; font-size: 13px; font-weight: 630; font-variant-numeric: tabular-nums; color: var(--link); white-space: nowrap; }
+@media screen and (min-width: 1000px) {
+  .schedule-layout, .reading-layout {
+    display: grid; grid-template-columns: minmax(0, 27fr) minmax(0, 73fr);
+    align-items: start; column-gap: clamp(36px, 4vw, 60px);
+  }
+  .schedule-note { max-width: 30ch; margin-top: 14px; text-wrap: pretty; }
+  .agenda { margin-top: 0; }
+  .agenda li:first-child { padding-top: 2px; }
+  #further-reading { position: sticky; top: calc(var(--anchor-offset) + 12px); }
+}
 .team { background: var(--team); border-block: 1px solid var(--line); padding-block: var(--section-space); }
 .team-heading { margin-bottom: 21px; }
 .people { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 21px clamp(20px, 2.2vw, 32px); }
 .person { min-width: 0; padding: clamp(18px, 1.45vw, 22px); border: 1px solid #e8ede9; border-radius: 9px; background: #fdfefd; }
-.person:focus-within { border-color: #b9cfc1; box-shadow: 0 5px 18px #244a3710; }
-@media (hover: hover) and (pointer: fine) {
-  .person:hover { border-color: #cddbd1; box-shadow: 0 6px 20px #244a3710; }
-}
 .person-head {
-  display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto auto;
-  justify-items: start; align-content: center; gap: 3px 14px;
+  --avatar: 68px;
+  position: relative; min-height: var(--avatar); padding-inline-start: calc(var(--avatar) + 14px);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 3px;
 }
 .portrait-frame {
-  grid-area: 1 / 1 / span 2; align-self: center; display: block; width: 68px; height: 68px;
+  position: absolute; inset-inline-start: 0; top: 50%; transform: translateY(-50%);
+  display: block; width: var(--avatar); height: var(--avatar);
   border-radius: 50%; overflow: hidden; background: #eef3ee; border: 2px solid white; box-shadow: 0 0 0 1px #d6ded8;
 }
 .portrait { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(var(--portrait-zoom, 1)); transform-origin: var(--portrait-origin, 50% 42%); }
@@ -174,21 +186,25 @@ h2 { font-size: clamp(25px, 2.15vw, 32px); font-weight: 640; line-height: 1.2; l
 #buse-carik { --portrait-zoom: 1.10; }
 #jingruo-chen { --portrait-zoom: 1.22; --portrait-origin: 50% 40%; }
 #marta-cecchinato { --portrait-zoom: 1.24; --portrait-origin: 47% 53%; }
-.person-head h3 { grid-area: 1 / 2; align-self: end; }
 .person h3 { font-size: clamp(19px, 1.45vw, 22px); line-height: 1.25; font-weight: 635; letter-spacing: -.018em; }
 .person-head a { text-decoration-color: #a5b9ae; }
-.person-head a:hover { text-decoration-color: currentColor; }
-.affiliation { grid-area: 2 / 2; align-self: start; color: var(--muted); font-size: 14px; line-height: 1.4; }
+.person-head a:is(:hover, :focus-visible) { text-decoration-color: currentColor; }
+.person-head a:is(:hover, :focus-visible) .portrait-frame { box-shadow: 0 0 0 2px var(--link); }
+.affiliation { color: var(--muted); font-size: 14px; line-height: 1.4; }
 .bio { margin-top: 13px; font-size: 16px; line-height: 1.58; }
 #resources { border-bottom: 1px solid var(--line); padding-block: var(--section-space); }
-.reading-layout { display: grid; grid-template-columns: minmax(190px, .53fr) minmax(0, 1.8fr); gap: 24px; align-items: start; }
+@media screen and (max-width: 999px) { #further-reading { margin-bottom: 18px; } }
 .references { min-width: 0; list-style: none; padding: 0; font-size: 16px; line-height: 1.8; }
 .references li { padding-inline-start: .5in; text-indent: -.5in; }
 .references li + li { margin-top: 14px; padding-top: 14px; border-top: 1px solid #e5ebe6; }
-.references a { white-space: nowrap; font-weight: 600; font-size: .9em; }
+.paper-title { color: var(--link); text-decoration-color: #bdcec4; }
+.paper-source { white-space: nowrap; font-weight: 600; font-size: .9em; }
+.references li:has(a:is(:hover, :focus-visible)) .paper-title { color: #153e32; text-decoration-color: currentColor; }
 .site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 9px 20px; padding-block: 20px 30px; }
 #proposal-reader { display: none; }
 #proposal-reader:target { display: block; padding-block: clamp(20px, 3vw, 36px) 0; }
+#proposal-reader:focus-visible { outline: none; }
+#proposal-reader:focus-visible > .reader-card { outline: 2px solid #165c75; outline-offset: 3px; }
 .reader-card { border: 1px solid var(--line); border-radius: 16px; padding: clamp(18px, 3vw, 32px); background: white; box-shadow: 0 8px 32px #1b392811; }
 .reader-head { display: flex; gap: 12px; align-items: center; justify-content: space-between; }
 .reader-head h2 { font-size: clamp(21px, 2.2vw, 29px); }
@@ -199,7 +215,29 @@ h2 { font-size: clamp(25px, 2.15vw, 32px); font-weight: 640; line-height: 1.2; l
 .reader-actions a { background: #f2f7f2; }
 .reader-actions a:hover, .reader-close:hover { background: #e7f0e9; border-color: #b8cbbd; }
 .reader-note { color: var(--muted); font-size: 14px; margin-top: 6px; }
-.pdf-viewport object { display: block; width: 100%; height: clamp(320px, 64vh, 720px); margin-top: 18px; border: 1px solid var(--line); border-radius: 8px; }
+.pdf-viewport {
+  height: clamp(320px, 62vh, 740px); margin-top: 18px; overflow: auto;
+  background: #ecf1ee; border: 1px solid var(--line); border-radius: 8px; padding: 12px;
+}
+.pdf-cover, .pdf-page {
+  display: block; max-width: 960px; margin: auto; position: relative; background: white;
+  box-shadow: 0 1px 5px #173a2a26;
+}
+.pdf-cover:focus-visible { outline-offset: -3px; }
+.pdf-cover img, .pdf-page canvas { display: block; width: 100%; height: auto; }
+.pdf-page + .pdf-page { margin-top: 14px; }
+.pdf-text {
+  position: absolute; inset: 0; line-height: 1; overflow: hidden; transform-origin: top left;
+  color: transparent; text-size-adjust: none; forced-color-adjust: none;
+  --min-font-size: 1; --min-font-size-inv: calc(1 / var(--min-font-size));
+}
+.pdf-text :is(span, br) {
+  position: absolute; white-space: pre; transform-origin: top left; cursor: text;
+  font-size: calc(var(--min-font-size) * var(--font-height, 0px));
+  transform: rotate(var(--rotate, 0deg)) scaleX(var(--scale-x, 1)) scale(var(--min-font-size-inv));
+}
+.pdf-text .markedContent { display: contents; }
+.pdf-text ::selection { background: #5695df4d; color: transparent; }
 @media (max-width: 1050px) {
   .people { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
@@ -207,46 +245,53 @@ h2 { font-size: clamp(25px, 2.15vw, 32px); font-weight: 640; line-height: 1.2; l
   .about-section { grid-template-columns: 1fr; gap: 24px; padding-block: 32px; }
   .about-copy { max-width: none; }
   .audience { margin-top: 0; }
-  .reading-layout { grid-template-columns: 1fr; gap: 18px; }
   .agenda { font-size: 16px; }
 }
 @media (max-width: 680px) {
   body { font-size: 16px; }
   .event-cover { padding-block: 0; }
-  .cover-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas: "copy copy" "actions actions" "venue art" "participation participation"; column-gap: 12px; padding-bottom: 22px;
+  .cover-inner { display: grid; grid-template-areas: "copy" "actions" "venue" "participation"; padding-bottom: 22px; }
+  .cover-row {
+    grid-area: copy; display: grid; grid-template-columns: minmax(0,1fr) auto;
+    grid-template-areas: "badge art" "title title" "lead lead"; gap: 0 8px; padding-top: 14px;
   }
-  .cover-row { display: contents; }
-  .cover-copy { padding-block: 24px 0; }
-  .cover-actions { grid-area: actions; margin-block: 12px 15px; padding-bottom: 12px; border-bottom: 1px solid #c4d7c9; gap: 4px 12px; }
+  .cover-copy { display: contents; }
+  .event-badge { grid-area: badge; justify-self: start; margin: 0; }
+  .lead { grid-area: lead; }
+  .cover-actions { grid-area: actions; margin-block: 14px 14px; padding-bottom: 8px; border-bottom: 1px solid #c4d7c9; gap: 0 18px; }
   .cover-actions a { font-size: 13px; }
+  .cover-actions .mobile-download { display: inline-flex; font-weight: 550; }
   .proposal-link { padding-inline: 12px; }
-  .cover-art { width: clamp(65px, 16vw, 98px); justify-self: end; margin: 0; transform: none; }
-  h1 { max-width: 25ch; font-size: clamp(31px, 5.8vw, 39px); letter-spacing: -.04em; }
+  .cover-art { width: clamp(42px, min(17vw, 100vw - 286px), 80px); justify-self: end; }
+  h1 { grid-area: title; margin-top: 10px; max-width: 25ch; font-size: clamp(31px, 5.8vw, 39px); letter-spacing: -.04em; }
   .lead { margin-top: 15px; font-size: 16.5px; }
   .cover-foot { display: contents; }
   .cover-foot .venue { grid-area: venue; }
+  .cover-foot .venue p span { white-space: nowrap; }
+  .cover-foot #participation p { text-wrap: pretty; }
   .cover-foot #participation { grid-area: participation; margin-top: 13px; }
   .agenda { margin-top: 18px; }.agenda li { grid-template-columns: 59px minmax(0, 1fr); }
   .people { grid-template-columns: 1fr; gap: 13px; }
-  .portrait-frame { width: 62px; height: 62px; }
+  .person-head { --avatar: 62px; }
   .person { padding: 19px; }.bio { margin-top: 10px; }
 }
 @media screen and (max-width: 680px) {
   .references li { padding-inline-start: 18px; text-indent: -18px; }
 }
 @media (max-width: 770px) {
-  :root { --header-height: 70px; }
-  .header-inner { display: block; padding-top: 8px; }
+  :root { --header-height: 78px; }
+  .header-inner { display: block; padding-top: 4px; }
   .brand { display: flex; width: max-content; }
   .brand img { width: 27px; height: 27px; margin-right: 7px; }
   nav { gap: clamp(2px, 1vw, 6px); margin-inline: -5px; }
-  nav a { padding-inline: 5px; font-size: 13px; min-height: 33px; }
-  nav a::before { inset-block: 2px; }
+  nav a { padding-inline: 5px; font-size: 13px; min-height: 44px; }
+  nav a::before { inset-block: 5px; }
+  .site-footer { gap: 0 14px; padding-block: 10px 18px; }
+  .site-footer a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 @media (max-width: 470px) {
+  .cover-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; padding-bottom: 3px; }
+  .proposal-link { grid-column: 1 / -1; }
   nav { justify-content: space-between; }
   .nav-qualifier { display: none; }
   .nav-qualifier + span { text-transform: capitalize; }
@@ -254,7 +299,7 @@ h2 { font-size: clamp(25px, 2.15vw, 32px); font-weight: 640; line-height: 1.2; l
 @media (max-width: 360px) {
   nav { justify-content: space-between; gap: 2px; }
   nav a { padding-inline: 4px; font-size: 12px; }
-  .cover-actions { gap: 2px 8px; }
+  .event-badge { padding-inline: 8px; font-size: 11.5px; }
 }
 @media print {
   .site-header, .site-footer, .skip-link, .cover-art, .cover-actions { display: none; }
@@ -276,7 +321,8 @@ h2 { font-size: clamp(25px, 2.15vw, 32px); font-weight: 640; line-height: 1.2; l
   .references li + li { border: 0; padding-top: 0; }
   .references a { font-size: inherit; white-space: normal; overflow-wrap: anywhere; }
   .references a .link-label { display: none; }
-  .references a::after { content: attr(href); font-weight: 400; }
+  .references .paper-title { color: inherit; text-decoration: none; }
+  .references .paper-source::after { content: attr(href); font-weight: 400; }
 }
   </style>
 </head>
@@ -330,7 +376,7 @@ h2 { font-size: clamp(25px, 2.15vw, 32px); font-weight: 640; line-height: 1.2; l
           <div class="cover-foot">
             <div class="venue">
               <h2>When &amp; where</h2>
-              <p>CHI 2027 · <time datetime="2027-05-10">May 10</time>–<time datetime="2027-05-14">14</time> · Pittsburgh, PA<br>Meet-up time and room to be announced.</p>
+              <p>CHI 2027 · <time datetime="2027-05-10">May 10</time>–<time datetime="2027-05-14">14</time> · Pittsburgh, PA<br>Meet-up time and room <span>to be announced.</span></p>
             </div>
             <div id="participation">
               <h2 id="take-part-heading">Taking part</h2>
@@ -338,6 +384,7 @@ h2 { font-size: clamp(25px, 2.15vw, 32px); font-weight: 640; line-height: 1.2; l
             </div>
             <div class="cover-actions">
               <a id="read-proposal" class="proposal-link" href="#proposal-reader" aria-controls="proposal-reader"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z M14 3v5h4 M9 12h6 M9 16h6"/></svg>Read the proposal</a>
+              <a class="mobile-download" href="assets/meetup-proposal.pdf" download="meetup-proposal.pdf">Download PDF</a>
               <a class="jump" href="#schedule">Jump to schedule</a>
             </div>
           </div>
@@ -355,8 +402,11 @@ h2 { font-size: clamp(25px, 2.15vw, 32px); font-weight: 640; line-height: 1.2; l
           <a class="pdf-open" href="assets/meetup-proposal.pdf" target="_blank" rel="noopener">Open in a new tab</a>
           <a class="pdf-download" href="assets/meetup-proposal.pdf" download="meetup-proposal.pdf">Download PDF</a>
         </div>
-        <div class="pdf-viewport"></div>
-        <template id="pdf-object"><object type="application/pdf" aria-label="Meet-up proposal PDF"><p>Use the links above to read or download the proposal.</p></object></template>
+        <div class="pdf-viewport" role="region" aria-label="Meet-up proposal PDF" tabindex="0">
+          <a class="pdf-cover" href="assets/meetup-proposal.pdf" target="_blank" rel="noopener">
+            <img src="assets/proposal-first-page.png" width="1237" height="1600" loading="lazy" alt="Open the three-page meet-up proposal in a new tab">
+          </a>
+        </div>
       </div>
     </section>
     <section id="about" class="wrap about-section" aria-labelledby="about-heading">
@@ -373,9 +423,11 @@ h2 { font-size: clamp(25px, 2.15vw, 32px); font-weight: 640; line-height: 1.2; l
       </aside>
     </section>
     <section id="schedule" class="schedule-section" aria-labelledby="schedule-heading">
-      <div class="wrap">
-        <h2 id="schedule-heading">Tentative schedule</h2>
-        <p class="schedule-note">The activities and timings below may change as we finalize the session.</p>
+      <div class="wrap schedule-layout">
+        <div class="schedule-intro">
+          <h2 id="schedule-heading">Tentative schedule</h2>
+          <p class="schedule-note">The activities and timings below may change as we finalize the session.</p>
+        </div>
         <ol class="agenda" role="list" aria-label="Tentative plan for the 90-minute session">
           <li><span class="duration">10 min</span><div><h3>Welcome</h3><p>Introduction to the session.</p></div></li>
           <li><span class="duration">10 min</span><div><h3>Small-group reflection</h3><p>Think of a productivity tool you’ve used or studied, then form small groups.</p></div></li>
@@ -392,72 +444,63 @@ h2 { font-size: clamp(25px, 2.15vw, 32px); font-weight: 640; line-height: 1.2; l
         <div class="people">
           <article class="person" id="shizhao-liu">
             <header class="person-head">
-              <span class="portrait-frame"><img class="portrait" src="portraits/shizhao-liu.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>
-              <h3><a href="https://szhao-liu.github.io/">Shizhao Liu</a></h3>
+              <h3><a href="https://szhao-liu.github.io/"><span class="portrait-frame"><img class="portrait" src="portraits/shizhao-liu.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="person-name">Shizhao Liu</span></a></h3>
               <p class="affiliation">Santa Clara University</p>
             </header>
             <p class="bio">Shizhao Liu is a third-year PhD student at Santa Clara University. His research focuses on digital wellbeing, with a particular interest in supporting individuals with ADHD. He explores how digital tools can be designed and developed to support attention regulation and productivity while reflecting users’ everyday needs and experiences.</p>
           </article>
           <article class="person" id="zihao-zhu">
             <header class="person-head">
-              <span class="portrait-frame"><img class="portrait" src="portraits/zihao-zhu.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>
-              <h3><a href="https://lumia-zhu.github.io/">Zihao Zhu</a></h3>
+              <h3><a href="https://lumia-zhu.github.io/"><span class="portrait-frame"><img class="portrait" src="portraits/zihao-zhu.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="person-name">Zihao Zhu</span></a></h3>
               <p class="affiliation">City University of Hong Kong</p>
             </header>
             <p class="bio">Zihao Zhu is a third-year PhD student at City University of Hong Kong. His research explores how AI can augment human thinking by helping people better understand and regulate their cognitive and emotional processes. His recent work explores how GenAI can scaffold metacognition in task management among university students with ADHD.</p>
           </article>
           <article class="person" id="buse-carik">
             <header class="person-head">
-              <span class="portrait-frame"><img class="portrait" src="portraits/buse-carik.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>
-              <h3><a href="https://busecarik.com/">Buse Carik</a></h3>
+              <h3><a href="https://busecarik.com/"><span class="portrait-frame"><img class="portrait" src="portraits/buse-carik.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="person-name">Buse Carik</span></a></h3>
               <p class="affiliation">Virginia Tech</p>
             </header>
             <p class="bio">Buse Carik is a fourth-year PhD student at Virginia Tech. Her research focuses on human-centered AI, with interests in how GenAI shapes everyday support and social interaction. Her recent work examines how neurodivergent people experience and use AI for communication, personal support, and everyday challenges.</p>
           </article>
           <article class="person" id="kevin-chow">
             <header class="person-head">
-              <span class="portrait-frame"><img class="portrait" src="portraits/kevin-chow.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>
-              <h3><a href="https://kevin-chow.me/">Kevin Chow</a></h3>
+              <h3><a href="https://kevin-chow.me/"><span class="portrait-frame"><img class="portrait" src="portraits/kevin-chow.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="person-name">Kevin Chow</span></a></h3>
               <p class="affiliation">New York University</p>
             </header>
             <p class="bio">Kevin Chow is a postdoc at New York University. His research focuses on how technology shapes human flourishing in work contexts, holistically encompassing both productivity and well-being. His recent work explores how neurodivergent students use distraction blockers and focus timers, with the aim of fostering more inclusive digital well-being tools.</p>
           </article>
           <article class="person" id="jingruo-chen">
             <header class="person-head">
-              <span class="portrait-frame"><img class="portrait" src="portraits/jingruo-chen.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>
-              <h3><a href="https://jingruoc.github.io/">Jingruo Chen</a></h3>
+              <h3><a href="https://jingruoc.github.io/"><span class="portrait-frame"><img class="portrait" src="portraits/jingruo-chen.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="person-name">Jingruo Chen</span></a></h3>
               <p class="affiliation">Cornell University</p>
             </header>
             <p class="bio">Jingruo Chen is a second-year PhD student in Information Science at Cornell University whose research spans human-AI interaction, social computing, and accessible computing. Recent work examines the task management challenges of adults with ADHD and the need for AI-augmented social scaffolds.</p>
           </article>
           <article class="person" id="sushmita-khan">
             <header class="person-head">
-              <span class="portrait-frame"><img class="portrait" src="portraits/sushmita-khan.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>
-              <h3><a href="https://sushmitakhan.myportfolio.com/">Sushmita Khan</a></h3>
+              <h3><a href="https://sushmitakhan.myportfolio.com/"><span class="portrait-frame"><img class="portrait" src="portraits/sushmita-khan.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="person-name">Sushmita Khan</span></a></h3>
               <p class="affiliation">Clemson University</p>
             </header>
             <p class="bio">Sushmita Khan is a PhD candidate at Clemson University. Her research focuses on digital safety and wellbeing, with a focus on personalized systems inclusivity and accessibility of cognitive disabilities. Her recent work explores neurodivergent users experiences with personalized recommendation technology, uncovering covert ableism encoded in these systems, and inclusive design solutions for such technology.</p>
           </article>
           <article class="person" id="marvel-hariadi">
             <header class="person-head">
-              <span class="portrait-frame"><img class="portrait" src="portraits/marvel-hariadi.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>
-              <h3><a href="https://www.marvelhariadi.me/">Marvel Chrismatheo Hariadi</a></h3>
+              <h3><a href="https://www.marvelhariadi.me/"><span class="portrait-frame"><img class="portrait" src="portraits/marvel-hariadi.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="person-name">Marvel Chrismatheo Hariadi</span></a></h3>
               <p class="affiliation">Independent Researcher</p>
             </header>
             <p class="bio">Marvel Hariadi is an independent HCI researcher based in Vancouver, Canada, working at the intersection of digital wellbeing, educational technology, and neurodiversity. His recent work with co-organizer Kevin Chow examines how neurodivergent university students use distraction blockers, and his current research explores how emerging AI and educational technologies affect neurodivergent learners.</p>
           </article>
           <article class="person" id="marta-cecchinato">
             <header class="person-head">
-              <span class="portrait-frame"><img class="portrait" src="portraits/marta-cecchinato.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>
-              <h3><a href="https://cecchinato.me/">Marta E. Cecchinato</a></h3>
+              <h3><a href="https://cecchinato.me/"><span class="portrait-frame"><img class="portrait" src="portraits/marta-cecchinato.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="person-name">Marta E. Cecchinato</span></a></h3>
               <p class="affiliation">Northumbria University</p>
             </header>
             <p class="bio">Marta E. Cecchinato is an Associate Professor at Northumbria University (UK). Her research explores the design of technologies that enhance productivity and wellbeing, particularly for diverse user groups such as knowledge workers, gig workers, and neurodivergent individuals, including adults with ADHD. Driven by a commitment to social justice, Dr. Cecchinato examines how technology may reinforce or challenge structural inequalities, with a focus on promoting inclusivity in digital tools and platforms.</p>
           </article>
           <article class="person" id="kai-lukoff">
             <header class="person-head">
-              <span class="portrait-frame"><img class="portrait" src="portraits/kai-lukoff.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span>
-              <h3><a href="https://kailukoff.com/">Kai Lukoff</a></h3>
+              <h3><a href="https://kailukoff.com/"><span class="portrait-frame"><img class="portrait" src="portraits/kai-lukoff.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><span class="person-name">Kai Lukoff</span></a></h3>
               <p class="affiliation">Santa Clara University</p>
             </header>
             <p class="bio">Kai Lukoff is an Assistant Professor of Computer Science and Engineering at Santa Clara University. His research focuses on digital wellbeing and user agency, including how interfaces shape attention and support people’s goals. He also studies generative AI for interface design and co-organized a CHI 2026 meetup on generative design and vibe coding.</p>
@@ -469,16 +512,16 @@ h2 { font-size: clamp(25px, 2.15vw, 32px); font-weight: 640; line-height: 1.2; l
     <section id="resources" class="wrap reading-layout" aria-labelledby="further-reading">
       <h2 id="further-reading">Further reading</h2>
       <ul class="references" role="list">
-        <li>Campbell, J., Çerçi, S., &amp; Cecchinato, M. E. (2024). ADHD and knowledge work: Exploring strategies, challenges and opportunities for AI. In <i>Design for equality and justice: INTERACT 2023 IFIP TC 13 workshops, York, UK, August 28–September 1, 2023, revised selected papers, part I</i> (pp. 115–123). Springer. <a href="https://doi.org/10.1007/978-3-031-61688-4_10" aria-label="DOI — Campbell et al. (2024)"><span class="link-label">DOI</span></a></li>
-        <li>Carik, B., Ping, K., Ding, X., &amp; Rho, E. H. (2025). Exploring large language models through a neurodivergent lens: Use, challenges, community-driven workarounds, and concerns. <i>Proceedings of the ACM on Human-Computer Interaction, 9</i>(1), Article GROUP15. <a href="https://doi.org/10.1145/3701194" aria-label="ACM DL — Carik et al. (2025)"><span class="link-label">ACM DL</span></a></li>
-        <li>Chen, J., Meng, Y., &amp; Nie, K. (2026). “Not just me and my to-do list”: Understanding challenges of task management for adults with ADHD and the need for AI-augmented social scaffolds. <i>Proceedings of the ACM on Human-Computer Interaction, 10</i>(6), Article CSCW130. <a href="https://doi.org/10.1145/3816978" aria-label="ACM DL — Chen et al. (2026)"><span class="link-label">ACM DL</span></a></li>
-        <li>Hariadi, M. C., Chow, K., &amp; McGrenere, J. (2026). Advancing inclusive digital well-being tools: How neurodivergent students use distraction blockers. In <i>Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems</i> (Article 985, pp. 1–18). Association for Computing Machinery. <a href="https://doi.org/10.1145/3772318.3790801" aria-label="ACM DL — Hariadi et al. (2026)"><span class="link-label">ACM DL</span></a></li>
-        <li>Khan, S., Iqbal, M., Knijnenburg, B., &amp; Dixon, E. (2027). Inclusive recommender systems: Addressing needs of users with ADHD. <i>ACM Transactions on Recommender Systems, 5</i>(1), Article 8. <a href="https://doi.org/10.1145/3769427" aria-label="ACM DL — Khan et al. (2027)"><span class="link-label">ACM DL</span></a></li>
-        <li>Liu, S., Cao, L., Lee, C. T., Shanbhag, N., Ma, R., &amp; Lukoff, K. (2026). <i>r/ADHD: Community-based understandings of time management challenges in digital environments</i> [Preprint]. arXiv. <a href="https://arxiv.org/abs/2610.12629" aria-label="arXiv — Liu et al. (2026)"><span class="link-label">arXiv</span></a></li>
-        <li>Tcherdakoff, N. A. P., Piedade, P., Stangroome, G. J., Cecchinato, M. E., Nonnis, A., Kimura, S., Hansen, N. B., Maye, L., &amp; Carter, A. R. L. (2026). Neurodiversity meet-up @ CHI: Building a neuro-affirming community in HCI. In <i>Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems</i> (Article 811, pp. 1–5). Association for Computing Machinery. <a href="https://doi.org/10.1145/3772363.3778796" aria-label="ACM DL — Tcherdakoff et al. (2026)"><span class="link-label">ACM DL</span></a></li>
-        <li>Tcherdakoff, N. A. P., Stangroome, G. J., Milton, A., Holloway, C., Cecchinato, M. E., Nonnis, A., Eagle, T., Al Thani, D., Hong, H., &amp; Williams, R. M. (2025). Designing for neurodiversity in academia: Addressing challenges and opportunities in human-computer interaction. In <i>Proceedings of the Extended Abstracts of the CHI Conference on Human Factors in Computing Systems</i> (Article 860, pp. 1–5). Association for Computing Machinery. <a href="https://doi.org/10.1145/3706599.3716288" aria-label="ACM DL — Tcherdakoff et al. (2025)"><span class="link-label">ACM DL</span></a></li>
-        <li>Zhang, X., Subramonyam, H., Sarkar, A., Drosos, I., Wang, Z., Lee, K., Pimenova, V., Chen, X., &amp; Lukoff, K. (2026). Generative design and vibe coding: Rethinking the design-development divide for UI prototyping. In <i>Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems</i> (Article 802, pp. 1–3). Association for Computing Machinery. <a href="https://doi.org/10.1145/3772363.3778802" aria-label="ACM DL — Zhang et al. (2026)"><span class="link-label">ACM DL</span></a></li>
-        <li>Zhu, Z., Yu, J., &amp; Luo, Y. (2026). Scaffolding metacognition with GenAI: Exploring design opportunities to support task management for university students with ADHD. In <i>Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems</i> (Article 1530, pp. 1–24). Association for Computing Machinery. <a href="https://doi.org/10.1145/3772318.3790697" aria-label="ACM DL — Zhu et al. (2026)"><span class="link-label">ACM DL</span></a></li>
+        <li>Campbell, J., Çerçi, S., &amp; Cecchinato, M. E. (2024). <a class="paper-title" href="https://doi.org/10.1007/978-3-031-61688-4_10">ADHD and knowledge work: Exploring strategies, challenges and opportunities for AI</a>. In <i>Design for equality and justice: INTERACT 2023 IFIP TC 13 workshops, York, UK, August 28–September 1, 2023, revised selected papers, part I</i> (pp. 115–123). Springer.&nbsp;<a class="paper-source" tabindex="-1" href="https://doi.org/10.1007/978-3-031-61688-4_10" aria-label="DOI — Campbell et al. (2024)"><span class="link-label">DOI</span></a></li>
+        <li>Carik, B., Ping, K., Ding, X., &amp; Rho, E. H. (2025). <a class="paper-title" href="https://doi.org/10.1145/3701194">Exploring large language models through a neurodivergent lens: Use, challenges, community-driven workarounds, and concerns</a>. <i>Proceedings of the ACM on Human-Computer Interaction, 9</i>(1), Article GROUP15.&nbsp;<a class="paper-source" tabindex="-1" href="https://doi.org/10.1145/3701194" aria-label="ACM DL — Carik et al. (2025)"><span class="link-label">ACM DL</span></a></li>
+        <li>Chen, J., Meng, Y., &amp; Nie, K. (2026). <a class="paper-title" href="https://doi.org/10.1145/3816978">“Not just me and my to-do list”: Understanding challenges of task management for adults with ADHD and the need for AI-augmented social scaffolds</a>. <i>Proceedings of the ACM on Human-Computer Interaction, 10</i>(6), Article CSCW130.&nbsp;<a class="paper-source" tabindex="-1" href="https://doi.org/10.1145/3816978" aria-label="ACM DL — Chen et al. (2026)"><span class="link-label">ACM DL</span></a></li>
+        <li>Hariadi, M. C., Chow, K., &amp; McGrenere, J. (2026). <a class="paper-title" href="https://doi.org/10.1145/3772318.3790801">Advancing inclusive digital well-being tools: How neurodivergent students use distraction blockers</a>. In <i>Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems</i> (Article 985, pp. 1–18). Association for Computing Machinery.&nbsp;<a class="paper-source" tabindex="-1" href="https://doi.org/10.1145/3772318.3790801" aria-label="ACM DL — Hariadi et al. (2026)"><span class="link-label">ACM DL</span></a></li>
+        <li>Khan, S., Iqbal, M., Knijnenburg, B., &amp; Dixon, E. (2027). <a class="paper-title" href="https://doi.org/10.1145/3769427">Inclusive recommender systems: Addressing needs of users with ADHD</a>. <i>ACM Transactions on Recommender Systems, 5</i>(1), Article 8.&nbsp;<a class="paper-source" tabindex="-1" href="https://doi.org/10.1145/3769427" aria-label="ACM DL — Khan et al. (2027)"><span class="link-label">ACM DL</span></a></li>
+        <li>Liu, S., Cao, L., Lee, C. T., Shanbhag, N., Ma, R., &amp; Lukoff, K. (2026). <a class="paper-title" href="https://arxiv.org/abs/2610.12629"><i>r/ADHD: Community-based understandings of time management challenges in digital environments</i></a> [Preprint]. arXiv.&nbsp;<a class="paper-source" tabindex="-1" href="https://arxiv.org/abs/2610.12629" aria-label="arXiv — Liu et al. (2026)"><span class="link-label">arXiv</span></a></li>
+        <li>Tcherdakoff, N. A. P., Piedade, P., Stangroome, G. J., Cecchinato, M. E., Nonnis, A., Kimura, S., Hansen, N. B., Maye, L., &amp; Carter, A. R. L. (2026). <a class="paper-title" href="https://doi.org/10.1145/3772363.3778796">Neurodiversity meet-up @ CHI: Building a neuro-affirming community in HCI</a>. In <i>Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems</i> (Article 811, pp. 1–5). Association for Computing Machinery.&nbsp;<a class="paper-source" tabindex="-1" href="https://doi.org/10.1145/3772363.3778796" aria-label="ACM DL — Tcherdakoff et al. (2026)"><span class="link-label">ACM DL</span></a></li>
+        <li>Tcherdakoff, N. A. P., Stangroome, G. J., Milton, A., Holloway, C., Cecchinato, M. E., Nonnis, A., Eagle, T., Al Thani, D., Hong, H., &amp; Williams, R. M. (2025). <a class="paper-title" href="https://doi.org/10.1145/3706599.3716288">Designing for neurodiversity in academia: Addressing challenges and opportunities in human-computer interaction</a>. In <i>Proceedings of the Extended Abstracts of the CHI Conference on Human Factors in Computing Systems</i> (Article 860, pp. 1–5). Association for Computing Machinery.&nbsp;<a class="paper-source" tabindex="-1" href="https://doi.org/10.1145/3706599.3716288" aria-label="ACM DL — Tcherdakoff et al. (2025)"><span class="link-label">ACM DL</span></a></li>
+        <li>Zhang, X., Subramonyam, H., Sarkar, A., Drosos, I., Wang, Z., Lee, K., Pimenova, V., Chen, X., &amp; Lukoff, K. (2026). <a class="paper-title" href="https://doi.org/10.1145/3772363.3778802">Generative design and vibe coding: Rethinking the design-development divide for UI prototyping</a>. In <i>Proceedings of the Extended Abstracts of the 2026 CHI Conference on Human Factors in Computing Systems</i> (Article 802, pp. 1–3). Association for Computing Machinery.&nbsp;<a class="paper-source" tabindex="-1" href="https://doi.org/10.1145/3772363.3778802" aria-label="ACM DL — Zhang et al. (2026)"><span class="link-label">ACM DL</span></a></li>
+        <li>Zhu, Z., Yu, J., &amp; Luo, Y. (2026). <a class="paper-title" href="https://doi.org/10.1145/3772318.3790697">Scaffolding metacognition with GenAI: Exploring design opportunities to support task management for university students with ADHD</a>. In <i>Proceedings of the 2026 CHI Conference on Human Factors in Computing Systems</i> (Article 1530, pp. 1–24). Association for Computing Machinery.&nbsp;<a class="paper-source" tabindex="-1" href="https://doi.org/10.1145/3772318.3790697" aria-label="ACM DL — Zhu et al. (2026)"><span class="link-label">ACM DL</span></a></li>
       </ul>
     </section>
   </main>
@@ -520,23 +563,96 @@ h2 { font-size: clamp(25px, 2.15vw, 32px); font-weight: 640; line-height: 1.2; l
       const pdfOpen = reader.querySelector(".pdf-open");
       const pdfDownload = reader.querySelector(".pdf-download");
       const viewport = reader.querySelector(".pdf-viewport");
+      const cover = reader.querySelector(".pdf-cover");
+      const mobileDownload = document.querySelector(".mobile-download");
       const wide = matchMedia("(min-width: 681px)");
-      let pdfUrl;
-      function getPdfUrl() {
-        if (pdfUrl) return pdfUrl;
-        if (!pdfDownload.href.startsWith("data:")) return pdfDownload.href;
-        const bytes = Uint8Array.from(atob(pdfDownload.href.split(",")[1]), c => c.charCodeAt(0));
-        return pdfUrl = URL.createObjectURL(new Blob([bytes], {type:"application/pdf"}));
+      // Offline bundles carry the same PDF and viewer as embedded data.
+      function localUrl(source, type) {
+        if (!source.startsWith("data:")) return new URL(source, document.baseURI).href;
+        const bytes = Uint8Array.from(atob(source.split(",")[1]), c => c.charCodeAt(0));
+        return URL.createObjectURL(new Blob([bytes], {type}));
       }
+      const pdfUrl = localUrl(pdfDownload.href, "application/pdf");
+      for (const link of [pdfOpen, cover, mobileDownload]) link.href = pdfUrl;
+      let renderJob, returnPoint;
+      const resizePages = new ResizeObserver(entries => {
+        for (const {target, contentRect} of entries) {
+          const text = target.querySelector(".pdf-text");
+          text.style.transform = "scale(" + contentRect.width / parseFloat(text.style.width) + ")";
+        }
+      });
+      async function renderDocument() {
+        const pdfjs = await import(localUrl("assets/pdfjs/pdf.min.mjs", "text/javascript"));
+        pdfjs.GlobalWorkerOptions.workerSrc = localUrl("assets/pdfjs/pdf.worker.min.mjs", "text/javascript");
+        const task = pdfjs.getDocument({url: pdfUrl, isEvalSupported: false});
+        const pages = document.createDocumentFragment();
+        try {
+          const pdf = await task.promise;
+          for (let i = 1; i <= pdf.numPages; i++) {
+            const page = await pdf.getPage(i);
+            const unit = page.getViewport({scale: 1});
+            const scaled = page.getViewport({scale: 3});
+            const sheet = document.createElement("div");
+            sheet.className = "pdf-page";
+            sheet.setAttribute("role", "group");
+            sheet.setAttribute("aria-label", "Page " + i + " of " + pdf.numPages);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.ceil(scaled.width);
+            canvas.height = Math.ceil(scaled.height);
+            canvas.setAttribute("aria-hidden", "true");
+            await page.render({canvasContext: canvas.getContext("2d"), viewport: scaled}).promise;
+            const text = document.createElement("div");
+            text.className = "pdf-text";
+            text.style.setProperty("--total-scale-factor", "1");
+            await new pdfjs.TextLayer({textContentSource: await page.getTextContent(), container: text, viewport: unit}).render();
+            text.style.width = unit.width + "px";
+            text.style.height = unit.height + "px";
+            sheet.append(canvas, text);
+            pages.append(sheet);
+          }
+        } finally {
+          await task.destroy();
+        }
+        // Leave the linked first page in place unless every page was rendered.
+        if (cover.contains(document.activeElement)) viewport.focus({preventScroll: true});
+        viewport.replaceChildren(pages);
+        for (const sheet of viewport.children) resizePages.observe(sheet);
+      }
+      trigger.addEventListener("click", event => {
+        if (wide.matches && location.hash !== "#proposal-reader" && !event.ctrlKey &&
+            !event.metaKey && !event.shiftKey && !event.altKey) {
+          returnPoint = {url: location.href, y: scrollY};
+        }
+      });
+      reader.querySelector(".reader-close").addEventListener("click", event => {
+        if (!returnPoint) return;
+        event.preventDefault();
+        history.back();
+      });
       function syncReader() {
         const open = location.hash === "#proposal-reader";
-        trigger.setAttribute("aria-expanded", String(open));
-        if (open) pdfOpen.href = getPdfUrl();
-        if (!open || !wide.matches) viewport.replaceChildren();
-        else if (!viewport.firstElementChild) {
-          const object = document.querySelector("#pdf-object").content.firstElementChild.cloneNode(true);
-          object.data = getPdfUrl();
-          viewport.append(object);
+        if (wide.matches) {
+          trigger.href = "#proposal-reader";
+          trigger.setAttribute("aria-expanded", String(open));
+          trigger.setAttribute("aria-controls", reader.id);
+        } else {
+          trigger.href = pdfUrl;
+          trigger.removeAttribute("aria-expanded");
+          trigger.removeAttribute("aria-controls");
+        }
+        if (open && wide.matches && !renderJob && (location.protocol !== "file:" || pdfUrl.startsWith("blob:"))) {
+          renderJob = renderDocument().catch(error => {
+            console.warn("Showing the proposal cover because the full preview could not load.", error);
+          });
+        }
+        if (!open) {
+          viewport.scrollTop = 0;
+          const point = returnPoint;
+          returnPoint = null;
+          if (point && point.url === location.href) {
+            trigger.focus({preventScroll: true});
+            scrollTo(0, point.y);
+          }
         }
         queueUpdate();
       }
